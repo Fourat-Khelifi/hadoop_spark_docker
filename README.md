@@ -1,88 +1,88 @@
-# 🚕 Big Data Platform — Hadoop MapReduce & Apache Spark
+# 🚕 Plateforme Big Data — Hadoop MapReduce & Apache Spark
 
-> NYC Yellow Taxi Trip Data analysis using Hadoop 3.3.6 and Apache Spark 3.5.3 on a fully containerized Docker cluster.
+> Analyse des données de courses de taxi jaune de New York avec Hadoop 3.3.6 et Apache Spark 3.5.3 sur un cluster Docker entièrement conteneurisé.
 
-**Author:** Fourat Khelifi | **Date:** May 2026 | **Version:** 1.0
+**Auteur :** Fourat Khelifi | **Date :** Mai 2026 
 
 ---
 
-## 📋 Table of Contents
+## 📋 Table des matières
 
-- [Overview](#overview)
+- [Vue d'ensemble](#vue-densemble)
 - [Dataset](#dataset)
 - [Architecture](#architecture)
 - [Technologies](#technologies)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [MapReduce Jobs](#mapreduce-jobs)
-- [Spark Jobs](#spark-jobs)
-- [Results](#results)
-- [Performance Comparison](#performance-comparison)
-- [Future Improvements](#future-improvements)
+- [Structure du projet](#structure-du-projet)
+- [Démarrage](#démarrage)
+- [Jobs MapReduce](#jobs-mapreduce)
+- [Jobs Spark](#jobs-spark)
+- [Résultats](#résultats)
+- [Comparaison des performances](#comparaison-des-performances)
+- [Améliorations futures](#améliorations-futures)
 
 ---
 
-## Overview
+## Vue d'ensemble
 
-This project implements a Big Data processing platform using **Hadoop** and **Apache Spark** in a containerized Docker environment. It demonstrates two complementary approaches to large-scale data analysis:
+Ce projet met en œuvre une plateforme de traitement de données Big Data utilisant **Hadoop** et **Apache Spark** dans un environnement conteneurisé Docker. Il démontre deux approches complémentaires pour l'analyse de données massives :
 
-- **Hadoop MapReduce** — classic distributed batch processing via Python streaming
-- **Apache Spark (PySpark)** — high-performance in-memory distributed processing
+- **Hadoop MapReduce** — traitement batch distribué classique via Python streaming
+- **Apache Spark (PySpark)** — traitement distribué haute performance en mémoire
 
-Three analyses are implemented with both frameworks and their results and performance are compared.
+Trois analyses sont implémentées avec les deux frameworks, et leurs résultats ainsi que leurs performances sont comparés.
 
 ---
 
 ## Dataset
 
-| Property | Details |
-|----------|---------|
-| **Name** | NYC Yellow Taxi Trip Data — Part 1 |
+| Propriété | Détails |
+|-----------|---------|
+| **Nom** | NYC Yellow Taxi Trip Data — Part 1 |
 | **Source** | [Kaggle](https://www.kaggle.com/datasets/elemento/nyc-yellow-taxi-trip-data) |
-| **Size** | ~2 GB |
+| **Taille** | ~2 Go |
 | **Format** | CSV |
 
-Key columns used:
+Colonnes principales utilisées :
 
-| Column | Index | Type | Description |
-|--------|-------|------|-------------|
-| `tpep_pickup_datetime` | [1] | TIMESTAMP | Pickup date and time |
-| `passenger_count` | [3] | INTEGER | Number of passengers |
-| `payment_type` | [11] | INTEGER | Payment method (card, cash…) |
+| Colonne | Index | Type | Description |
+|---------|-------|------|-------------|
+| `tpep_pickup_datetime` | [1] | TIMESTAMP | Date/heure de prise en charge |
+| `passenger_count` | [3] | INTEGER | Nombre de passagers |
+| `payment_type` | [11] | INTEGER | Type de paiement (CB, cash…) |
 
 ---
 
 ## Architecture
 
-The cluster is orchestrated with **Docker Compose** and simulates a distributed Hadoop/Spark environment with the following containers:
+Le cluster est orchestré avec **Docker Compose** et simule un environnement distribué Hadoop/Spark avec les conteneurs suivants :
 
-| Container | Role | Port | Responsibility |
-|-----------|------|------|---------------|
-| `namenode` | HDFS Master | 9870 / 9000 | HDFS metadata management |
-| `datanode` / `datanode2` | HDFS Workers | — | Physical block storage (replication: 1) |
-| `resourcemanager` | YARN Master | 8088 | CPU/memory allocation for MR jobs |
-| `nodemanager` | YARN Worker | — | Map & Reduce task execution (2 GB RAM) |
-| `historyserver` | MR History | 19888 | MapReduce job history & logs |
-| `spark-master` | Spark Master | 8080 / 7077 | Spark job scheduling & Web UI |
-| `spark-worker-1/2` | Spark Workers | — | Distributed Spark task execution |
+| Conteneur | Rôle | Port | Responsabilité |
+|-----------|------|------|----------------|
+| `namenode` | HDFS Master | 9870 / 9000 | Gestion des métadonnées HDFS |
+| `datanode` / `datanode2` | HDFS Workers | — | Stockage physique des blocs (réplication : 1) |
+| `resourcemanager` | YARN Master | 8088 | Allocation des ressources CPU/mémoire |
+| `nodemanager` | YARN Worker | — | Exécution des tâches Map & Reduce (2 Go RAM) |
+| `historyserver` | MR History | 19888 | Historique et journalisation des jobs MR |
+| `spark-master` | Spark Master | 8080 / 7077 | Ordonnancement des jobs & interface Web |
+| `spark-worker-1/2` | Spark Workers | — | Exécution distribuée des tâches Spark |
 
 ---
 
 ## Technologies
 
-| Technology | Version | Role |
-|------------|---------|------|
+| Technologie | Version | Rôle |
+|-------------|---------|------|
 | Hadoop | 3.3.6 | HDFS, MapReduce, YARN |
-| Apache Spark | 3.5.3 | In-memory distributed processing |
-| Java / OpenJDK | 11 | JVM runtime for Hadoop & Spark |
-| Python | 3.x | Mapper/Reducer scripts & PySpark jobs |
-| Docker | Latest | Containerization |
-| Docker Compose | 3.8 | Multi-container orchestration |
-| Ubuntu | 22.04 | Base image for all containers |
+| Apache Spark | 3.5.3 | Traitement distribué en mémoire |
+| Java / OpenJDK | 11 | Runtime JVM requis par Hadoop et Spark |
+| Python | 3.x | Scripts Mapper/Reducer et jobs PySpark |
+| Docker | Latest | Conteneurisation et isolation des services |
+| Docker Compose | 3.8 | Orchestration du cluster multi-conteneurs |
+| Ubuntu | 22.04 | Image de base pour tous les conteneurs |
 
 ---
 
-## Project Structure
+## Structure du projet
 
 ```
 BIG_DATA/
@@ -110,33 +110,33 @@ BIG_DATA/
 
 ---
 
-## Getting Started
+## Démarrage
 
-### Prerequisites
+### Prérequis
 
-- Docker & Docker Compose installed
-- ~2 GB CSV dataset downloaded from [Kaggle](https://www.kaggle.com/datasets/elemento/nyc-yellow-taxi-trip-data)
+- Docker & Docker Compose installés
+- Dataset CSV (~2 Go) téléchargé depuis [Kaggle](https://www.kaggle.com/datasets/elemento/nyc-yellow-taxi-trip-data)
 
-### 1. Start the cluster
+### 1. Démarrer le cluster
 
 ```bash
 docker compose up -d
 ```
 
-All 10 containers should start (namenode, datanodes, resourcemanager, nodemanager, historyserver, spark-master, spark-workers).
+Les 10 conteneurs doivent démarrer (namenode, datanodes, resourcemanager, nodemanager, historyserver, spark-master, spark-workers).
 
-### 2. Upload dataset to HDFS
+### 2. Charger le dataset dans HDFS
 
 ```bash
-# Copy dataset into the namenode container
-docker cp /path/to/tripdata.csv namenode:/tmp/tripdata.csv
+# Copier le dataset dans le conteneur namenode
+docker cp /chemin/vers/tripdata.csv namenode:/tmp/tripdata.csv
 
-# Create HDFS input directory and upload
+# Créer le répertoire HDFS et uploader le fichier
 docker exec namenode hdfs dfs -mkdir -p /user/root/input
 docker exec namenode hdfs dfs -put /tmp/tripdata.csv /user/root/input
 ```
 
-### 3. Verify the cluster
+### 3. Vérifier le cluster
 
 | Interface | URL |
 |-----------|-----|
@@ -147,23 +147,23 @@ docker exec namenode hdfs dfs -put /tmp/tripdata.csv /user/root/input
 
 ---
 
-## MapReduce Jobs
+## Jobs MapReduce
 
-MapReduce uses Python streaming via `stdin/stdout`:
+MapReduce utilise le streaming Python via `stdin/stdout` :
 
 ```
-CSV (HDFS) ──▶ Mapper ──▶ Shuffle & Sort ──▶ Reducer ──▶ Results (HDFS)
+CSV (HDFS) ──▶ Mapper ──▶ Shuffle & Sort ──▶ Reducer ──▶ Résultats (HDFS)
 ```
 
-### Copy scripts to namenode
+### Copier les scripts dans le namenode
 
 ```bash
 docker cp mapreduce/ namenode:/tmp/mapreduce/
 ```
 
-### Job 1 — Busiest Pickup Hour
+### Job 1 — Heures de pointe (Busiest Pickup Hour)
 
-Identifies the **Top 5 hours** of the day with the most taxi trips.
+Identifie les **5 heures de la journée** avec le plus grand nombre de courses.
 
 ```bash
 docker exec namenode bash -c "
@@ -174,9 +174,9 @@ docker exec namenode bash -c "
     -reducer 'python3 /tmp/mapreduce/busiest_pickup_reducer.py'"
 ```
 
-### Job 2 — Passenger Count
+### Job 2 — Répartition par nombre de passagers
 
-Counts trips by number of passengers.
+Compte le nombre de courses selon le nombre de passagers.
 
 ```bash
 docker exec namenode bash -c "
@@ -187,9 +187,9 @@ docker exec namenode bash -c "
     -reducer 'python3 /tmp/mapreduce/passenger_count_reducer.py'"
 ```
 
-### Job 3 — Payment Type
+### Job 3 — Types de paiement
 
-Analyzes the distribution of payment methods.
+Analyse la répartition des modes de paiement.
 
 ```bash
 docker exec namenode bash -c "
@@ -200,7 +200,7 @@ docker exec namenode bash -c "
     -reducer 'python3 /tmp/mapreduce/payment_type_reducer.py'"
 ```
 
-### Read MapReduce results
+### Lire les résultats MapReduce
 
 ```bash
 docker exec namenode hdfs dfs -cat /user/root/output/busiest_pickup_mr/part-*
@@ -210,18 +210,18 @@ docker exec namenode hdfs dfs -cat /user/root/output/payment_type_mr/part-*
 
 ---
 
-## Spark Jobs
+## Jobs Spark
 
-Spark runs in **Standalone mode** (spark-master + 2 workers) reading data directly from HDFS.
+Spark fonctionne en mode **Standalone** (spark-master + 2 workers) et lit les données directement depuis HDFS.
 
-### Copy jobs to spark-master
+### Copier les jobs dans le spark-master
 
 ```bash
 docker cp spark/ spark-master:/opt/spark-jobs/
 docker exec -it spark-master bash
 ```
 
-### Job 1 — Busiest Pickup Hour
+### Job 1 — Heures de pointe (PySpark)
 
 ```bash
 spark-submit --master spark://spark-master:7077 \
@@ -230,7 +230,7 @@ spark-submit --master spark://spark-master:7077 \
   hdfs://namenode:9000/user/root/output/busiest_pickup_hour
 ```
 
-### Job 2 — Passenger Count
+### Job 2 — Répartition par nombre de passagers (PySpark)
 
 ```bash
 spark-submit --master spark://spark-master:7077 \
@@ -239,7 +239,7 @@ spark-submit --master spark://spark-master:7077 \
   hdfs://namenode:9000/user/root/output/passenger_count
 ```
 
-### Job 3 — Payment Type
+### Job 3 — Types de paiement (PySpark)
 
 ```bash
 spark-submit --master spark://spark-master:7077 \
@@ -248,7 +248,7 @@ spark-submit --master spark://spark-master:7077 \
   hdfs://namenode:9000/user/root/output/payment_type
 ```
 
-### Read Spark results
+### Lire les résultats Spark
 
 ```bash
 docker exec namenode hdfs dfs -cat /user/root/output/busiest_pickup_hour/part-*
@@ -258,84 +258,84 @@ docker exec namenode hdfs dfs -cat /user/root/output/payment_type/part-*
 
 ---
 
-## Results
+## Résultats
 
-### Busiest Pickup Hour (Top 5)
+### Heures de pointe — Top 5
 
-| Hour | Trip Count |
-|------|-----------|
-| Hour 19 | 805,230 |
-| Hour 18 | 799,587 |
-| Hour 20 | 733,952 |
-| Hour 21 | 711,579 |
-| Hour 22 | 686,959 |
+| Heure | Nombre de courses |
+|-------|------------------|
+| Heure 19 | 805 230 |
+| Heure 18 | 799 587 |
+| Heure 20 | 733 952 |
+| Heure 21 | 711 579 |
+| Heure 22 | 686 959 |
 
-### Passenger Count
+### Répartition par nombre de passagers
 
-| Passengers | Trip Count |
-|------------|-----------|
-| 1 passenger | 8,993,870 |
-| 2 passengers | 1,814,594 |
-| 3 passengers | 528,486 |
-| 4 passengers | 253,228 |
-| 5 passengers | 697,645 |
-| 6 passengers | 454,568 |
+| Passagers | Nombre de courses |
+|-----------|------------------|
+| 1 passager | 8 993 870 |
+| 2 passagers | 1 814 594 |
+| 3 passagers | 528 486 |
+| 4 passagers | 253 228 |
+| 5 passagers | 697 645 |
+| 6 passagers | 454 568 |
 
-### Payment Type
+### Types de paiement
 
-| Payment Method | Count |
-|---------------|-------|
-| Credit card | 7,881,388 |
-| Cash | 4,816,992 |
-| No charge | 38,632 |
-| Dispute | 11,972 |
-| Unknown | 2 |
+| Mode de paiement | Nombre de transactions |
+|-----------------|----------------------|
+| Carte bancaire | 7 881 388 |
+| Espèces | 4 816 992 |
+| Sans frais | 38 632 |
+| Litige | 11 972 |
+| Inconnu | 2 |
 
-> ✅ Both MapReduce and Spark implementations produce identical results across all three analyses.
-
----
-
-## Performance Comparison
-
-Measured on ~2 GB dataset with the Docker configuration described above.
-
-| Job | MapReduce | Spark | Speedup |
-|-----|-----------|-------|---------|
-| Busiest Pickup Hour | ~48s | ~13s | **~3.7x** |
-| Passenger Count | ~45s | ~12s | **~3.75x** |
-| Payment Type | ~52s | ~14s | **~3.7x** |
-
-### Why Spark is faster
-
-- **No intermediate disk writes** — Spark keeps data in memory between stages (RDD caching), while MapReduce writes intermediate results to disk between Map and Reduce.
-- **Fewer I/O operations** — drastically reduces disk overhead on large datasets.
-
-### Current dev limitations
-
-- HDFS replication factor is set to `1` — increase to `3` in production for resilience.
-- NodeManager limited to `2 GB RAM` — increase `yarn.nodemanager.resource.memory-mb` in production.
-- Spark workers share the JVM on the same host — no true physical parallelism in this dev setup.
+> ✅ Les implémentations MapReduce et Spark produisent des résultats **identiques** sur les trois analyses.
 
 ---
 
-## Future Improvements
+## Comparaison des performances
 
-| Area | Description |
-|------|-------------|
-| High Availability | Add an active Secondary NameNode to eliminate SPOF |
-| Monitoring | Integrate Prometheus + Grafana for real-time metrics |
-| Orchestration | Use Apache Airflow to schedule and chain jobs |
-| SQL Analytics | Add Apache Hive or Spark SQL for ad hoc HDFS queries |
-| Machine Learning | Use Spark MLlib for taxi demand prediction |
-| Streaming | Spark Streaming + Kafka for real-time trip analysis |
-| Security | Kerberos + TLS for authentication and encryption |
+Mesures indicatives sur le dataset ~2 Go avec la configuration Docker de ce projet.
+
+| Job | MapReduce | Spark | Accélération |
+|-----|-----------|-------|-------------|
+| Heures de pointe | ~48s | ~13s | **~3.7x** |
+| Nombre de passagers | ~45s | ~12s | **~3.75x** |
+| Types de paiement | ~52s | ~14s | **~3.7x** |
+
+### Pourquoi Spark est plus rapide
+
+- **Pas d'écriture disque intermédiaire** — Spark conserve les données en mémoire entre les étapes (cache RDD), tandis que MapReduce écrit les résultats intermédiaires sur disque entre les phases Map et Reduce.
+- **Moins d'opérations I/O** — réduit drastiquement la charge disque sur les grands datasets.
+
+### Limites de l'environnement de développement
+
+- Facteur de réplication HDFS = `1` — passer à `3` en production pour la résilience.
+- NodeManager limité à `2 Go RAM` — augmenter `yarn.nodemanager.resource.memory-mb` en production.
+- Les Spark workers partagent la JVM sur le même hôte — pas de vrai parallélisme physique en dev.
 
 ---
 
-## References
+## Améliorations futures
 
-- [Hadoop 3.3.6 Documentation](https://hadoop.apache.org/docs/r3.3.6/)
-- [Apache Spark 3.5.3 Documentation](https://spark.apache.org/docs/3.5.3/)
+| Axe | Description |
+|-----|-------------|
+| Haute disponibilité | Ajouter un Secondary NameNode actif pour éviter le SPOF |
+| Monitoring | Intégrer Prometheus + Grafana pour des métriques en temps réel |
+| Orchestration | Utiliser Apache Airflow pour planifier et chaîner les jobs |
+| SQL Analytics | Ajouter Apache Hive ou Spark SQL pour des requêtes ad hoc sur HDFS |
+| Machine Learning | Utiliser Spark MLlib pour la prédiction de la demande de taxis |
+| Streaming | Spark Streaming + Kafka pour l'analyse en temps réel des courses |
+| Sécurité | Kerberos + TLS pour l'authentification et le chiffrement |
+
+---
+
+## Références
+
+- [Documentation Hadoop 3.3.6](https://hadoop.apache.org/docs/r3.3.6/)
+- [Documentation Apache Spark 3.5.3](https://spark.apache.org/docs/3.5.3/)
 - [NYC TLC Open Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)
-- [Docker Documentation](https://docs.docker.com/)
-- [Dataset on Kaggle](https://www.kaggle.com/datasets/elemento/nyc-yellow-taxi-trip-data)
+- [Documentation Docker](https://docs.docker.com/)
+- [Dataset sur Kaggle](https://www.kaggle.com/datasets/elemento/nyc-yellow-taxi-trip-data)
