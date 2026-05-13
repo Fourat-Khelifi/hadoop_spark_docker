@@ -1,0 +1,151 @@
+version: "3.8"
+
+networks:
+  hadoop-net:
+    driver: bridge
+
+services:
+  # ────────────────────────────────────────────
+  # HDFS
+  # ────────────────────────────────────────────
+  namenode:
+    build: .
+    container_name: namenode
+    hostname: namenode
+    environment:
+      - NODE_TYPE=namenode
+    ports:
+      - "9870:9870" # Interface web HDFS NameNode
+      - "9000:9000" # Port RPC HDFS
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+    networks:
+      - hadoop-net
+    healthcheck:
+      test: ["CMD", "hdfs", "dfsadmin", "-report"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  datanode:
+    build: .
+    container_name: datanode
+    hostname: datanode
+    environment:
+      - NODE_TYPE=datanode
+    depends_on:
+      - namenode
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+  datanode2:
+    build: .
+    container_name: datanode2
+    hostname: datanode2
+    environment:
+      - NODE_TYPE=datanode
+    depends_on:
+      - namenode
+    volumes:
+      - datanode2_data:/hadoop/dfs/data
+    networks:
+      - hadoop-net
+
+  # ────────────────────────────────────────────
+  # YARN
+  # ────────────────────────────────────────────
+  resourcemanager:
+    build: .
+    container_name: resourcemanager
+    hostname: resourcemanager
+    environment:
+      - NODE_TYPE=resourcemanager
+    ports:
+      - "8088:8088" # Interface web YARN
+    depends_on:
+      - namenode
+    networks:
+      - hadoop-net
+
+  nodemanager:
+    build: .
+    container_name: nodemanager
+    hostname: nodemanager
+    environment:
+      - NODE_TYPE=nodemanager
+    depends_on:
+      - resourcemanager
+    networks:
+      - hadoop-net
+
+  historyserver:
+    build: .
+    container_name: historyserver
+    hostname: historyserver
+    environment:
+      - NODE_TYPE=historyserver
+    ports:
+      - "19888:19888" # Interface web History Server
+    depends_on:
+      - resourcemanager
+    networks:
+      - hadoop-net
+
+  # ────────────────────────────────────────────
+  # SPARK
+  # ────────────────────────────────────────────
+  spark-master:
+    build: .
+    container_name: spark-master
+    hostname: spark-master
+    environment:
+      - NODE_TYPE=spark-master
+    ports:
+      - "8080:8080" # Interface web Spark Master
+      - "7077:7077" # Port Spark Master
+    volumes:
+      - ./spark:/opt/spark-jobs
+    networks:
+      - hadoop-net
+    entrypoint:
+      - /bin/bash
+      - -lc
+      - exec /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master --host spark-master --port 7077 --webui-port 8080
+
+  spark-worker-1:
+    build: .
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    environment:
+      - NODE_TYPE=spark-worker
+      - SPARK_MASTER=spark://spark-master:7077
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop-net
+    entrypoint:
+      - /bin/bash
+      - -lc
+      - exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://spark-master:7077
+
+  spark-worker-2:
+    build: .
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    environment:
+      - NODE_TYPE=spark-worker
+      - SPARK_MASTER=spark://spark-master:7077
+    depends_on:
+      - spark-master
+    networks:
+      - hadoop-net
+    entrypoint:
+      - /bin/bash
+      - -lc
+      - exec /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker --webui-port 8081 spark://spark-master:7077
+
+volumes:
+  namenode_data:
+  datanode_data:
+  datanode2_data:
